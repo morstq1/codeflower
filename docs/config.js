@@ -1,1 +1,1 @@
-window.codeFlowerName="CodeFlowerbot";window.codeFlowerCanSend=false;
+window.codeFlowerName="CodeFlowerbot";window.codeFlowerCanSend=true;
