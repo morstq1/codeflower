@@ -2,7 +2,7 @@
 :root{color-scheme:dark;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#000;color:#f5f4f6}
 body,h1,p,button{padding:0;margin:0}
 body{height:100vh;height:100dvh;display:flex;align-items:center;justify-content:center;overflow:hidden;overscroll-behavior:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);user-select:none;-webkit-user-select:none}
-main{width:min(100%,63vh);width:min(100%,63dvh);height:100%;position:relative;container-type:inline-size}
+.gift{width:min(100%,63vh);width:min(100%,63cqh);height:100%;position:relative;container-type:inline-size}
 button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer;font:inherit;border:0;background:transparent;color:inherit;text-decoration:none}
 button:focus-visible,a:focus-visible{outline:2px solid #ee6c9c;outline-offset:-3px}
 [hidden]{display:none!important}
@@ -28,7 +28,7 @@ canvas{display:block;width:100%;max-height:100%;aspect-ratio:1080/1246;object-fi
 #code .cool{color:#b4cde8}
 #finish{text-align:center;padding:0 6%;animation:arrive .7s ease-out both}
 .bloom{width:9.7cqw;height:auto;margin-bottom:4.7cqw}
-h1{font-size:7.45cqw;line-height:1.1;letter-spacing:-.03em}
+#finish h1{font-size:7.45cqw;line-height:1.1;letter-spacing:-.03em}
 #wish{font-size:clamp(16px,3.8cqw,36px);color:#b9b8bc;line-height:1.4;margin-top:2.4cqw;max-width:100%;overflow-wrap:anywhere;white-space:pre-wrap}
 #bot{font-weight:600;color:#f377a7;font-size:clamp(15px,3.35cqw,35px);margin-top:5cqw;overflow-wrap:anywhere}
 #again{display:flex;align-items:center;gap:.55em;justify-content:center;min-height:44px;font-size:clamp(14px,3.3cqw,30px);color:#ded9df;border:1px solid #3c323c;border-radius:999px;margin-top:8cqw;padding:.76em 1.25em;background:#1a131a}
@@ -36,14 +36,14 @@ h1{font-size:7.45cqw;line-height:1.1;letter-spacing:-.03em}
 #again svg{width:1.2em;color:#f890b7}
 @keyframes arrive{from{opacity:0;transform:translateY(.6em)}to{opacity:1;transform:none}}
 @media (orientation:landscape) and (max-height:520px){
- main{width:100%;height:100%;container-type:normal}
+ .gift{width:100%;height:100%;container-type:normal}
  #stage{display:grid;grid-template-columns:52% 48%;grid-template-rows:1fr 1fr;padding:0 3vw}
  #scene{height:100%;grid-row:1/3;min-width:0}
  .line{grid-column:2;grid-row:1;align-self:end;height:auto;font-size:2.1vw;margin-bottom:3vw}
  .editor{grid-column:2;grid-row:2;align-self:start;justify-self:center;zoom:.48}
  #finish{font-size:14px}
  .bloom{width:8vh;margin-bottom:2vh}
- h1{font-size:8vh}
+ #finish h1{font-size:8vh}
  #wish,#bot,#again{margin-top:3vh;font-size:4vh}
 }
 @media (prefers-reduced-motion:reduce){#finish{animation:none}}
