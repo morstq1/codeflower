@@ -1,0 +1,49 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#000;color:#f5f4f6}
+body,h1,p,button{padding:0;margin:0}
+body{height:100vh;height:100dvh;display:flex;align-items:center;justify-content:center;overflow:hidden;overscroll-behavior:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);user-select:none;-webkit-user-select:none}
+main{width:min(100%,63vh);width:min(100%,63dvh);height:100%;position:relative;container-type:inline-size}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer;font:inherit;border:0;background:transparent;color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:2px solid #ee6c9c;outline-offset:-3px}
+[hidden]{display:none!important}
+#stage,#finish{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#stage{padding-bottom:min(6.84vh,12cqw)}
+#scene{min-height:0;flex:1;width:100%;display:grid;place-items:center;position:relative;overflow:hidden}
+canvas{display:block;width:100%;max-height:100%;aspect-ratio:1080/1246;object-fit:contain;position:absolute;inset:0;margin:auto}
+.play{position:absolute;width:15cqw;aspect-ratio:1;display:grid;place-items:center;background:#12121bd9;color:#fff;border-radius:50%;border:1px solid #ffffff36;box-shadow:0 6px 24px #000b}
+.play svg{width:44%}
+.line{font-size:clamp(12px,2.9cqw,26px);height:9.2cqw;line-height:1.9;letter-spacing:.005em;color:#a09da3;opacity:0;text-align:center;flex:none}
+.editor{width:87.6%;height:24.35cqw;border-radius:2.55cqw;border:1px solid #30353d;background:#0d1017;overflow:hidden;flex:none;display:flex;flex-direction:column}
+.bar{font-size:2.19cqw;display:flex;align-items:center;height:5.25cqw;flex:none;background:#1a1f28;color:#b8bfc9;letter-spacing:.01em;padding:0 2cqw;white-space:nowrap}
+.lights{display:flex;gap:.92cqw;margin-right:1.77cqw}
+.lights i{display:block;width:1.77cqw;height:1.77cqw;border-radius:50%;background:#ed766d}
+.lights i:nth-child(2){background:#e8c364}
+.lights i:nth-child(3){background:#70ba93}
+.dash{margin:0 1.26cqw}
+.brand{margin-left:auto;color:#afb6c3}
+.body{flex:1;overflow:hidden;position:relative;mask-image:linear-gradient(transparent,#000 5%,#000 94%,transparent)}
+#code{position:absolute;width:100%;top:.7cqw;font:500 2.04cqw/2.87cqw ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;font-variant-ligatures:none;color:#dac4e2;white-space:pre;will-change:transform}
+#code div{height:2.87cqw;overflow:hidden}
+#code span{display:inline-block;width:5.15cqw;margin-right:2.19cqw;text-align:right;font-size:1.84cqw;color:#717989}
+#code .cool{color:#b4cde8}
+#finish{text-align:center;padding:0 6%;animation:arrive .7s ease-out both}
+.bloom{width:9.7cqw;height:auto;margin-bottom:4.7cqw}
+h1{font-size:7.45cqw;line-height:1.1;letter-spacing:-.03em}
+#wish{font-size:clamp(16px,3.8cqw,36px);color:#b9b8bc;line-height:1.4;margin-top:2.4cqw;max-width:100%;overflow-wrap:anywhere;white-space:pre-wrap}
+#bot{font-weight:600;color:#f377a7;font-size:clamp(15px,3.35cqw,35px);margin-top:5cqw;overflow-wrap:anywhere}
+#again{display:flex;align-items:center;gap:.55em;justify-content:center;min-height:44px;font-size:clamp(14px,3.3cqw,30px);color:#ded9df;border:1px solid #3c323c;border-radius:999px;margin-top:8cqw;padding:.76em 1.25em;background:#1a131a}
+#again:hover{background:#33232e}
+#again svg{width:1.2em;color:#f890b7}
+@keyframes arrive{from{opacity:0;transform:translateY(.6em)}to{opacity:1;transform:none}}
+@media (orientation:landscape) and (max-height:520px){
+ main{width:100%;height:100%;container-type:normal}
+ #stage{display:grid;grid-template-columns:52% 48%;grid-template-rows:1fr 1fr;padding:0 3vw}
+ #scene{height:100%;grid-row:1/3;min-width:0}
+ .line{grid-column:2;grid-row:1;align-self:end;height:auto;font-size:2.1vw;margin-bottom:3vw}
+ .editor{grid-column:2;grid-row:2;align-self:start;justify-self:center;zoom:.48}
+ #finish{font-size:14px}
+ .bloom{width:8vh;margin-bottom:2vh}
+ h1{font-size:8vh}
+ #wish,#bot,#again{margin-top:3vh;font-size:4vh}
+}
+@media (prefers-reduced-motion:reduce){#finish{animation:none}}

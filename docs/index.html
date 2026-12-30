@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="referrer" content="no-referrer">
+  <title>CodeFlower</title>
+  <link rel="icon" href="rose.jpg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="config.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body>
+  <main>
+    <section id="stage" aria-label="Цветок из букв">
+      <button id="scene" aria-label="Приостановить анимацию" type="button">
+        <canvas width="1080" height="1246" id="flower"></canvas>
+        <span class="play" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6a1 1 0 0 1 1.52-.85l12 7.4a1 1 0 0 1 0 1.7l-12 7.4A1 1 0 0 1 7 19.4Z"/></svg></span>
+      </button>
+      <p class="line" id="poem">Нежность в каждом символе.</p>
+      <aside class="editor" aria-hidden="true">
+        <div class="bar"><span class="lights"><i></i><i></i><i></i></span>
+          <span id="filename">lilies_gift.js</span><span class="dash">—</span>код<span class="brand">CodeFlower</span>
+        </div>
+        <div class="body"><div id="code"></div></div>
+      </aside>
+    </section>
+    <section id="finish" hidden>
+      <svg class="bloom" viewBox="0 0 64 64" aria-hidden="true">
+        <g transform="rotate(-17 32 32)" fill="#e8619b">
+          <ellipse cx="32" cy="17" rx="10.9" ry="16"/>
+          <ellipse cx="32" cy="17" rx="10.9" ry="16" transform="rotate(72 32 32)"/>
+          <ellipse cx="32" cy="17" rx="10.9" ry="16" transform="rotate(144 32 32)"/>
+          <ellipse cx="32" cy="17" rx="10.9" ry="16" transform="rotate(216 32 32)"/>
+          <ellipse cx="32" cy="17" rx="10.9" ry="16" transform="rotate(288 32 32)"/>
+        </g><circle cx="32" cy="32" r="7.5" fill="#ffe1d5"/>
+      </svg>
+      <h1>CodeFlower</h1>
+      <p id="wish">Пусть согревает.</p>
+      <a id="bot" hidden></a>
+      <button id="again" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 2.45 8.3"/></svg>
+        Ещё раз
+      </button>
+    </section>
+    <noscript>Для показа цветка включите JavaScript.</noscript>
+  </main>
+</body>
+</html>
