@@ -1,0 +1,14 @@
+{
+  "name": "codeflower",
+  "version": "1.1.0",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server.mjs",
+    "setup": "node server.mjs --setup",
+    "menu": "node server.mjs --menu",
+    "preview": "node server.mjs --preview",
+    "test": "node test/bot.test.mjs"
+  }
+}

@@ -1,0 +1,12 @@
+**
+!Dockerfile
+!package.json
+!server.mjs
+!bot/
+!bot/*.mjs
+!web/
+!web/*
+!assets/
+!assets/avatar.jpg
+!test/
+!test/bot.test.mjs

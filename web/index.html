@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="referrer" content="no-referrer">
+  <title>CodeFlower</title>
+  <link rel="icon" href="rose.jpg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="config.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="player.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" width="0" height="0">
+    <symbol id="petals" viewBox="0 0 64 64">
+      <g transform="rotate(-17 32 32)" fill="#ec699d">
+        <ellipse cx="32" cy="17" rx="10.9" ry="16"/>
+        <ellipse cx="32" cy="17" rx="10.9" ry="16" transform="rotate(72 32 32)"/>
+        <ellipse cx="32" cy="17" rx="10.9" ry="16" transform="rotate(144 32 32)"/>
+        <ellipse cx="32" cy="17" rx="10.9" ry="16" transform="rotate(216 32 32)"/>
+        <ellipse cx="32" cy="17" rx="10.9" ry="16" transform="rotate(288 32 32)"/>
+      </g>
+      <circle cx="32" cy="32" r="7.5" fill="#ffe1d5"/>
+    </symbol>
+    <symbol id="play" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M6 4.7a1.5 1.5 0 0 1 2.26-1.3l12.15 7.3a1.5 1.5 0 0 1 0 2.6L8.26 20.6A1.5 1.5 0 0 1 6 19.3Z"/>
+    </symbol>
+    <symbol id="pause" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M5 5a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Zm9 0a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2Z"/>
+    </symbol>
+    <symbol id="repeat" viewBox="0 0 24 24">
+      <path d="M3 4v6h6M3.3 10a9 9 0 1 1 2.45 8.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <main id="gallery" hidden>
+    <div class="collection">
+      <header class="intro">
+        <div class="wordmark"><svg aria-hidden="true"><use href="#petals"/></svg>CodeFlower</div>
+        <h1>Выберите цветок</h1>
+      </header>
+      <div class="options" role="group" aria-label="Посмотреть анимацию">
+        <button type="button" class="option" data-kind="rose">
+          <img data-art="rose.webp" alt="" width="1080" height="1246">
+          <span class="caption"><strong>Роза</strong><span>Вид сверху</span><small>36 с</small></span>
+          <span class="round"><svg aria-hidden="true"><use href="#play"/></svg></span>
+        </button>
+        <button type="button" class="option" data-kind="lilies">
+          <img data-art="lilies.webp" alt="" width="1080" height="1246">
+          <span class="caption"><strong>Букет лилий</strong><span>Круговой обзор</span><small>1 мин</small></span>
+          <span class="round"><svg aria-hidden="true"><use href="#play"/></svg></span>
+        </button>
+        <button type="button" class="option" data-kind="stem">
+          <img data-art="stem.webp" alt="" width="1080" height="1246">
+          <span class="caption"><strong>Роза на стебле</strong><span>Раскрытие бутона</span><small>36 с</small></span>
+          <span class="round"><svg aria-hidden="true"><use href="#play"/></svg></span>
+        </button>
+      </div>
+      <div class="note">
+        <div class="note-heading">
+          <label for="draft">Ваше пожелание</label>
+          <span id="counter">0 / 120</span>
+        </div>
+        <textarea id="draft" rows="2" placeholder="Пусть сегодняшний день станет чуть теплее." aria-describedby="hint counter"></textarea>
+        <p id="hint">Нажмите на цветок, чтобы увидеть подарок.</p>
+      </div>
+    </div>
+  </main>
+
+  <main id="viewer" hidden>
+    <header id="navigation" hidden>
+      <button id="back" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+        Все цветы
+      </button>
+      <span id="selected"></span>
+      <button id="as-gift" type="button" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M2 12c2-4.1 5.3-7 10-7s8 2.9 10 7c-2 4.1-5.3 7-10 7s-8-2.9-10-7Z"/>
+          <circle cx="12" cy="12" r="3.3"/>
+        </svg>
+        Как у получателя
+      </button>
+    </header>
+    <div class="screen">
+      <div class="gift">
+        <p id="loading" role="status" hidden><svg aria-hidden="true"><use href="#petals"/></svg>Собираем букет…</p>
+        <section id="stage" aria-label="Цветок из букв" hidden>
+          <button id="scene" aria-label="Приостановить анимацию" type="button">
+            <canvas width="1080" height="1246" id="flower"></canvas>
+            <span class="play" hidden><svg aria-hidden="true"><use href="#play"/></svg></span>
+          </button>
+          <p class="line" id="poem">Нежность в каждом символе.</p>
+          <aside class="editor" aria-hidden="true">
+            <div class="bar"><span class="lights"><i></i><i></i><i></i></span>
+              <span id="filename">lilies_gift.js</span><span class="dash">—</span>код<span class="brand">CodeFlower</span>
+            </div>
+            <div class="body"><div id="code"></div></div>
+          </aside>
+        </section>
+        <section id="finish" hidden>
+          <svg class="bloom" aria-hidden="true" viewBox="0 0 64 64"><use href="#petals"/></svg>
+          <h1>CodeFlower</h1>
+          <p id="wish">Пусть согревает.</p>
+          <a id="bot" hidden></a>
+          <button id="again" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#repeat"/></svg>
+            Ещё раз
+          </button>
+        </section>
+      </div>
+    </div>
+    <footer id="transport" hidden>
+      <div class="timeline">
+        <button type="button" id="toggle" aria-label="Пауза"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+        <span id="elapsed">0:00</span>
+        <input id="seek" type="range" min="0" max="36" step="0.1" value="0" aria-label="Перемотка">
+        <span id="duration">0:36</span>
+      </div>
+      <button id="choose" type="button" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"><path d="M21 3 3 10l7 3 3 8 8-18ZM10 13 21 3"/></svg>
+        <span>Выбрать чат</span>
+      </button>
+      <p id="share-error" role="status" hidden></p>
+    </footer>
+  </main>
+  <noscript>Для показа цветов включите JavaScript.</noscript>
+</body>
+</html>
